@@ -1,1 +1,3 @@
-# src/nicehash_mcp/__init__.py
+from nicehash_mcp.server import create_server
+
+__all__ = ["create_server"]
