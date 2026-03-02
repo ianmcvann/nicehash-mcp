@@ -50,6 +50,7 @@ def create_server() -> FastMCP:
             openapi_spec=spec,
             client=client,
             name=f"NiceHash {name.title()}",
+            validate_output=False,
         )
         main_server.mount(sub_server)
 
