@@ -1,0 +1,174 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Main API",
+    "description": "Main API application description",
+    "license": {
+      "name": "Terms of use",
+      "url": "https://www.nicehash.com"
+    },
+    "version": "v2"
+  },
+  "servers": [
+    {
+      "url": "https://api2.nicehash.com/main",
+      "description": "Production Rest API"
+    },
+    {
+      "url": "https://api-test.nicehash.com/main",
+      "description": "Test Rest API"
+    },
+    {
+      "url": "https://api-test-dev.nicehash.com/main",
+      "description": "Test Dev Rest API"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Miner private",
+      "description": "Miner private REST API methods"
+    }
+  ],
+  "paths": {
+    "/api/v2/mining/miningAddress": {
+      "get": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "MiningAddress",
+        "description": "Getting mining address.",
+        "operationId": "getMiningAddress",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MiningAddressJSON"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "VMDS": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/health": {
+      "get": {
+        "tags": [
+          "health-monitoring-endpoint"
+        ],
+        "operationId": "underTowHealth",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "MiningAddressJSON": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "VBTD": {
+        "type": "apiKey",
+        "description": "Wallet / View balances transactions and deposit addresses (VBTD)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "WIFU": {
+        "type": "apiKey",
+        "description": "Withdraw funds (WIFU)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "EXOR": {
+        "type": "apiKey",
+        "description": "Exchange / View exchange orders (EXOR)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "VHOR": {
+        "type": "apiKey",
+        "description": "Hashpower orders / View hashpower orders (VHOR)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "WNWA": {
+        "type": "apiKey",
+        "description": "Wallet / Whitelist new withdrawal address (WNWA)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "PRCO": {
+        "type": "apiKey",
+        "description": "Marketplace / Place, refill and cancel hashpower orders (PRCO)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "ELCO": {
+        "type": "apiKey",
+        "description": "Marketplace / Edit price limit and cancel hashpower orders (ELCO)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "VMDS": {
+        "type": "apiKey",
+        "description": "Mining / View mining data and statistics (VMDS)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "MARI": {
+        "type": "apiKey",
+        "description": "Mining / Manage rigs (MARI)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "MAPO": {
+        "type": "apiKey",
+        "description": "Marketplace / Manage pools (MAPO)",
+        "name": "X-API-Key",
+        "in": "header"
+      }
+    }
+  }
+}

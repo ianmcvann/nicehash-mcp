@@ -1,0 +1,477 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Front API",
+    "description": "Front API application description",
+    "license": {
+      "name": "Terms of use",
+      "url": "https://www.nicehash.com"
+    },
+    "version": "v2"
+  },
+  "servers": [
+    {
+      "url": "https://api2.nicehash.com",
+      "description": "Production Rest API"
+    },
+    {
+      "url": "https://api-test.nicehash.com",
+      "description": "Test Rest API"
+    },
+    {
+      "url": "https://api-test-dev.nicehash.com",
+      "description": "Test Dev Rest API"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Public",
+      "description": "Public REST API methods"
+    }
+  ],
+  "paths": {
+    "/api/v2/time": {
+      "get": {
+        "tags": [
+          "Public"
+        ],
+        "summary": "SERVER TIME",
+        "description": "Get server time. Can be used for authentication purposes, please check General section with authentication description.",
+        "operationId": "serverTime",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerTime"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/system/flags": {
+      "get": {
+        "tags": [
+          "Public"
+        ],
+        "summary": "API FLAGS",
+        "description": "A list of all API flags and their values. Flag type designates API feature of the platform. Possible values are:<ul><li>IS_MAINTENANCE - is true when maintenance is in progress</li><li>SYSTEM_UNAVAILABLE - is true when whole REST API is not available</li><li>DISABLE_REGISTRATION - is true when new registrations are not allowed</li><li>IS_KM_MAINTENANCE - is true when EUR/BTC exchange is not available</li></ul>",
+        "operationId": "getApiFrontFlags",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiFrontFlagList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/health": {
+      "get": {
+        "tags": [
+          "health-monitoring-endpoint"
+        ],
+        "operationId": "underTowHealth",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/enum/xchCountries": {
+      "get": {
+        "tags": [
+          "Public"
+        ],
+        "summary": "XCH_COUNTRIES",
+        "description": "Get all allowed exchange countries",
+        "operationId": "xchAllowedCountries",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/enum/permissions": {
+      "get": {
+        "tags": [
+          "Public"
+        ],
+        "summary": "PERMISSIONS",
+        "description": "Get all possible organization permissions.",
+        "operationId": "getOrganizationPermissionSettings",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationPermissionSettingList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/enum/organisationIndustry": {
+      "get": {
+        "tags": [
+          "Public"
+        ],
+        "summary": "OrganizationIndustry",
+        "description": "Get organizations industry info",
+        "operationId": "getOrganisationIndustry",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrganizationIndustryJSON"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/enum/countries": {
+      "get": {
+        "tags": [
+          "Public"
+        ],
+        "summary": "COUNTRIES",
+        "description": "Get countries info",
+        "operationId": "getCountries",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountriesJSON"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ServerTime": {
+        "type": "object",
+        "properties": {
+          "serverTime": {
+            "type": "integer",
+            "description": "Time in millis since 1.1.1970 00:00:00 UTC",
+            "format": "int64",
+            "example": 1506781155000
+          }
+        },
+        "description": "Server timestamp in milliseconds."
+      },
+      "ApiFrontFlag": {
+        "type": "object",
+        "properties": {
+          "flagName": {
+            "type": "string",
+            "enum": [
+              "IS_MAINTENANCE",
+              "SYSTEM_UNAVAILABLE",
+              "DISABLE_REGISTRATION",
+              "IS_KM_MAINTENANCE",
+              "IS_PERSONAL_KYC_AVAILABLE",
+              "IS_BANXA_DISABLED",
+              "IS_21ANALYTICS_DISABLED",
+              "TEST"
+            ]
+          },
+          "flagValue": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ApiFrontFlagList": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiFrontFlag"
+            }
+          }
+        },
+        "example": {
+          "list": [
+            {
+              "flagName": "IS_MAINTENANCE",
+              "flagValue": false
+            },
+            {
+              "flagName": "SYSTEM_UNAVAILABLE",
+              "flagValue": false
+            },
+            {
+              "flagName": "DISABLE_REGISTRATION",
+              "flagValue": false
+            },
+            {
+              "flagName": "IS_KM_MAINTENANCE",
+              "flagValue": false
+            }
+          ]
+        }
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "OrganizationPermission": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Code",
+            "example": "MAUS",
+            "enum": [
+              "VBTD",
+              "WIFU",
+              "WNWA",
+              "VHOR",
+              "PRCO",
+              "ELCO",
+              "MAPO",
+              "EXOR",
+              "VITR",
+              "VMDS",
+              "MARI",
+              "VIUS",
+              "MAUS",
+              "VIPA",
+              "MAPA",
+              "VPOS",
+              "MPOS",
+              "VCHE",
+              "MCHE",
+              "MASE",
+              "VISE",
+              "UPOS",
+              "MPLG",
+              "MKPA"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "description": "Title",
+            "example": "Manage users"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description",
+            "example": "User can manage permissions, add new users and delete users."
+          },
+          "order": {
+            "type": "integer",
+            "description": "Order (inside group)",
+            "format": "int32",
+            "example": 1
+          },
+          "group": {
+            "$ref": "#/components/schemas/OrganizationPermissionGroup"
+          }
+        }
+      },
+      "OrganizationPermissionGroup": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Permission group type",
+            "example": "USER_MANAGEMENT_SECURITY_PERMISSION",
+            "enum": [
+              "WALLET_PERMISSION",
+              "MARKETPLACE_PERMISSION",
+              "EXCHANGE_PERMISSION",
+              "MINING_PERMISSION",
+              "USER_MANAGEMENT_SECURITY_PERMISSION",
+              "PAYMENT_ORDERS_PERMISSION"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "description": "Group title",
+            "example": "User Management & Security Permissions"
+          },
+          "order": {
+            "type": "integer",
+            "description": "Group order number",
+            "format": "int32",
+            "example": 3
+          }
+        },
+        "description": "Organization group"
+      },
+      "OrganizationPermissionSetting": {
+        "type": "object",
+        "properties": {
+          "permission": {
+            "$ref": "#/components/schemas/OrganizationPermission"
+          },
+          "enabled": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "description": "Set of all api key permissions (OrganizationPermissionSetting)"
+      },
+      "OrganizationPermissionSettingList": {
+        "type": "object",
+        "properties": {
+          "permissionSettings": {
+            "type": "array",
+            "description": "Set of all api key permissions (OrganizationPermissionSetting)",
+            "items": {
+              "$ref": "#/components/schemas/OrganizationPermissionSetting"
+            }
+          }
+        }
+      },
+      "OrganizationIndustryJSON": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "ContinentData": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "CountriesJSON": {
+        "type": "object",
+        "properties": {
+          "countries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CountryData"
+            }
+          },
+          "continents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContinentData"
+            }
+          },
+          "statesPerCountry": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CountryStateData"
+            }
+          }
+        }
+      },
+      "CountryData": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "flag": {
+            "type": "string"
+          },
+          "dialCode": {
+            "type": "string"
+          },
+          "continent": {
+            "type": "string"
+          }
+        }
+      },
+      "CountryStateData": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StateData"
+            }
+          }
+        }
+      },
+      "StateData": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

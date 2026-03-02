@@ -1,0 +1,581 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "WSS API",
+    "version": "2",
+    "description": "Web Socket Streams API application description - subscribing and unsubscribing to WSS",
+    "license": {
+      "name": "Terms of use",
+      "url": "https://www.nicehash.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "wss://ws.nicehash.com",
+      "description": "Production WS Streams"
+    },
+    {
+      "url": "wss://ws-test.nicehash.com",
+      "description": "Test WS Streams"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Rig action",
+      "description": ""
+    },
+    {
+      "name": "WebSocket Channels",
+      "description": "Public, unsigned connections for real-time per algorithm candlesticks."
+    }
+  ],
+  "paths": {
+    "/mining-rig-status": {
+      "post": {
+        "summary": "Update rig status",
+        "tags": [
+          "Rig action"
+        ],
+        "description": "Update status for one or more rigs with following actions:\nStart mining,\nstop mining,\nset power mode.\n\nEither rig or group has to be defined, but not both are allowed at the same time.\nWhen emtpy group is defined in the request, all rigs will be affected with the specified action.\nAction can be applied on one mining device on single device. In that case device id must be in the request along with rigid. Device id is not allowed to be request with group id.\nWhen setting power mode, option list must contains one of the following values: HIGH, MEDIUM or LOW.\n",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "format": "application/json",
+                "example": "{\"group\":\"\",\"action\":\"START\",\"requestId\":\"testId2\"}",
+                "properties": {
+                  "group": {
+                    "type": "string",
+                    "description": "Mining rig group. When group is empty, all rigs are affected."
+                  },
+                  "rigId": {
+                    "type": "string",
+                    "description": "Rig id"
+                  },
+                  "deviceId": {
+                    "type": "string",
+                    "description": "Device id"
+                  },
+                  "action": {
+                    "type": "string",
+                    "description": "Action"
+                  },
+                  "options": {
+                    "type": "array",
+                    "description": "List of options"
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "description": "Request id"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update rig status response message",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "recordsToProcess": 1,
+                  "successfullyProcessedRecords": 1,
+                  "unSuccessfullyProcessedRecords": 0,
+                  "requestId": "randomId"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponseCounter"
+                }
+              }
+            }
+          }
+        },
+        "callbacks": {
+          "onData": {
+            "": {
+              "post": {
+                "requestBody": {
+                  "description": "Update rig status success response",
+                  "content": {
+                    "application/json": {
+                      "example": {
+                        "successType": "IN_PROGRESS",
+                        "recordsToProcess": 1,
+                        "successfullyProcessedRecords": 0,
+                        "unSuccessfullyProcessedRecords": 0,
+                        "requestId": "randomId"
+                      },
+                      "schema": {
+                        "$ref": "#/components/schemas/SuccessResponseCounter"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "200": {
+                    "description": ""
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tradingview/candlesticks/{algorithm}/{timeframe}": {
+      "get": {
+        "summary": "Public Candlestick Streams",
+        "tags": [
+          "WebSocket Channels"
+        ],
+        "description": "Provides public, real-time updates on candlesticks for a specific algorithm and timeframe.",
+        "parameters": [
+          {
+            "name": "algorithm",
+            "in": "path",
+            "required": true,
+            "description": "The mining algorithm (e.g., `KHEAVYHASH`).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timeframe",
+            "in": "path",
+            "required": true,
+            "description": "The candlestick resolution (e.g., `15m`, `1h`, `1D`).",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A stream of `Candlestick` objects.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Candlestick"
+                },
+                "example": {
+                  "time": 1760358600,
+                  "open": 10000000,
+                  "high": 10000000,
+                  "low": 1e-14,
+                  "close": 1e-14,
+                  "totalSpeed": 182645984887803.47,
+                  "activeOrders": 3,
+                  "payingPrice": 9.977216767051031e-15,
+                  "numberOfRigs": 2
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tradingview/order-changes/{algorithm}/{market}": {
+      "get": {
+        "summary": "Public Order Change Streams",
+        "tags": [
+          "WebSocket Channels"
+        ],
+        "description": "Provides public, real-time updates on order events such as creation, cancellations, and speed changes.",
+        "parameters": [
+          {
+            "name": "market",
+            "in": "path",
+            "required": true,
+            "description": "The market (e.g., `EU`, `USA`).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "algorithm",
+            "in": "path",
+            "required": true,
+            "description": "The mining algorithm (e.g., `KHEAVYHASH`).",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A stream of `OrderEvent` objects, varying based on the event type.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderEvent"
+                },
+                "examples": {
+                  "orderCreated": {
+                    "summary": "Example of an OrderCreated event",
+                    "value": {
+                      "type": "OrderCreated",
+                      "orderId": "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+                      "price": 0.12345678
+                    }
+                  },
+                  "orderCancelled": {
+                    "summary": "Example of an OrderCancelled event",
+                    "value": {
+                      "type": "OrderCancelled",
+                      "orderId": "b2c3d4e5-f6a7-8901-2345-67890abcdef1"
+                    }
+                  },
+                  "orderAmountUpdated": {
+                    "summary": "Example of an OrderAmountUpdated event",
+                    "value": {
+                      "type": "OrderAmountUpdated",
+                      "orderId": "c3d4e5f6-a7b8-9012-3456-7890abcdef12",
+                      "newAmount": 500000000000000000
+                    }
+                  },
+                  "orderLimitUpdated": {
+                    "summary": "Example of an OrderLimitUpdated event",
+                    "value": {
+                      "type": "OrderLimitUpdated",
+                      "orderId": "d4e5f6a7-b8c9-0123-4567-890abcdef123",
+                      "newLimit": 0.5
+                    }
+                  },
+                  "orderSpeedUpdated": {
+                    "summary": "Example of an OrderSpeedUpdated event",
+                    "value": {
+                      "type": "OrderSpeedUpdated",
+                      "list": [
+                        {
+                          "orderId": "e5f6a7b8-c9d0-1234-5678-90abcdef1234",
+                          "price": 0.12345,
+                          "payingSpeed": 123.456
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ws-front/websocket": {
+      "get": {
+        "summary": "Private Order Change Streams",
+        "tags": [
+          "WebSocket Channels"
+        ],
+        "description": "Provides private, real-time updates on order events for a specific organization via a WebSocket connection.",
+        "parameters": [
+          {
+            "name": "o",
+            "in": "query",
+            "required": true,
+            "description": "The unique ID for the organization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A stream of `OrderEvent` objects, varying based on the event type.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderEvent"
+                },
+                "examples": {
+                  "orderCreated": {
+                    "summary": "Example of an OrderCreated event",
+                    "value": {
+                      "type": "OrderCreated",
+                      "orderId": "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+                      "price": 0.12345678
+                    }
+                  },
+                  "orderCancelled": {
+                    "summary": "Example of an OrderCancelled event",
+                    "value": {
+                      "type": "OrderCancelled",
+                      "orderId": "b2c3d4e5-f6a7-8901-2345-67890abcdef1"
+                    }
+                  },
+                  "orderAmountUpdated": {
+                    "summary": "Example of an OrderAmountUpdated event",
+                    "value": {
+                      "type": "OrderAmountUpdated",
+                      "orderId": "c3d4e5f6-a7b8-9012-3456-7890abcdef12",
+                      "newAmount": 500000000000000000
+                    }
+                  },
+                  "orderLimitUpdated": {
+                    "summary": "Example of an OrderLimitUpdated event",
+                    "value": {
+                      "type": "OrderLimitUpdated",
+                      "orderId": "d4e5f6a7-b8c9-0123-4567-890abcdef123",
+                      "newLimit": 0.5
+                    }
+                  },
+                  "orderSpeedUpdated": {
+                    "summary": "Example of an OrderSpeedUpdated event",
+                    "value": {
+                      "type": "OrderSpeedUpdated",
+                      "list": [
+                        {
+                          "orderId": "e5f6a7b8-c9d0-1234-5678-90abcdef1234",
+                          "price": 0.12345,
+                          "payingSpeed": 123.456
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SuccessResponseCounter": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Did request finished successfully",
+            "example": true
+          },
+          "successType": {
+            "type": "string",
+            "description": "Enum with success type",
+            "example": "IN_PROGRESS"
+          },
+          "recordsToProcess": {
+            "type": "number",
+            "description": "Number of records to process",
+            "example": 5
+          },
+          "successfullyProcessedRecords": {
+            "type": "number",
+            "description": "Number of successfully processed records",
+            "example": 1
+          },
+          "unSuccessfullyProcessedRecords": {
+            "type": "number",
+            "description": "Number of unsuccessfully processed records",
+            "example": 2
+          },
+          "message": {
+            "type": "string",
+            "description": "Success response message. Typically used to return error messages.",
+            "example": "Update failed with error: Null pointer exception"
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Request id",
+            "example": "213-sfddfs-12324"
+          }
+        }
+      },
+      "Candlestick": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unix timestamp of the candlestick's start time."
+          },
+          "open": {
+            "type": "number",
+            "description": "The open price for the period."
+          },
+          "high": {
+            "type": "number",
+            "description": "The highest price reached in the period."
+          },
+          "low": {
+            "type": "number",
+            "description": "The lowest price reached in the period."
+          },
+          "close": {
+            "type": "number",
+            "description": "The last traded price in the period."
+          },
+          "totalSpeed": {
+            "type": "number",
+            "description": "The total hashpower speed for the period."
+          },
+          "activeOrders": {
+            "type": "integer",
+            "description": "The number of active orders at the end of the period."
+          },
+          "payingPrice": {
+            "type": "number",
+            "description": "The paying price at the end of the period."
+          },
+          "numberOfRigs": {
+            "type": "integer",
+            "description": "The number of mining rigs connected at the end of the period."
+          }
+        }
+      },
+      "OrderEvent": {
+        "description": "A polymorphic schema representing different types of order events.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/OrderAmountUpdated"
+          },
+          {
+            "$ref": "#/components/schemas/OrderCancelled"
+          },
+          {
+            "$ref": "#/components/schemas/OrderCreated"
+          },
+          {
+            "$ref": "#/components/schemas/OrderLimitUpdated"
+          },
+          {
+            "$ref": "#/components/schemas/OrderSpeedUpdatedBatch"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "OrderAmountUpdated": "#/components/schemas/OrderAmountUpdated",
+            "OrderCancelled": "#/components/schemas/OrderCancelled",
+            "OrderCreated": "#/components/schemas/OrderCreated",
+            "OrderLimitUpdated": "#/components/schemas/OrderLimitUpdated",
+            "OrderSpeedUpdated": "#/components/schemas/OrderSpeedUpdatedBatch"
+          }
+        }
+      },
+      "OrderAmountUpdated": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "newAmount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "orderId",
+          "newAmount",
+          "type"
+        ]
+      },
+      "OrderCancelled": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "orderId",
+          "type"
+        ]
+      },
+      "OrderCreated": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "price": {
+            "type": "number"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "orderId",
+          "price",
+          "type"
+        ]
+      },
+      "OrderLimitUpdated": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "newLimit": {
+            "type": "number"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "orderId",
+          "newLimit",
+          "type"
+        ]
+      },
+      "OrderSpeedUpdated": {
+        "type": "object",
+        "description": "Represents a single order's speed update within a batch.",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "price": {
+            "type": "number"
+          },
+          "payingSpeed": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "orderId",
+          "price",
+          "payingSpeed"
+        ]
+      },
+      "OrderSpeedUpdatedBatch": {
+        "type": "object",
+        "description": "A batch of order speed updates, sent as a single message.",
+        "properties": {
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderSpeedUpdated"
+            }
+          },
+          "type": {
+            "type": "string",
+            "example": "OrderSpeedUpdated"
+          }
+        },
+        "required": [
+          "list",
+          "type"
+        ]
+      }
+    }
+  }
+}

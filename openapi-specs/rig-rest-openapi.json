@@ -1,0 +1,3341 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Main API",
+    "description": "Main API application description",
+    "license": {
+      "name": "Terms of use",
+      "url": "https://www.nicehash.com"
+    },
+    "version": "v2"
+  },
+  "servers": [
+    {
+      "url": "https://api2.nicehash.com/main",
+      "description": "Production Rest API"
+    },
+    {
+      "url": "https://api-test.nicehash.com/main",
+      "description": "Test Rest API"
+    },
+    {
+      "url": "https://api-test-dev.nicehash.com/main",
+      "description": "Test Dev Rest API"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Miner private",
+      "description": "Miner private REST API methods"
+    }
+  ],
+  "paths": {
+    "/api/v2/mining/rigs/status2": {
+      "post": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "RIG ACTION",
+        "description": "Update status for one or more rigs with following actions: <br/><ul><li>Start mining,</li><li>stop mining,</li><li>set power mode.</li></ul><br/>Either rig or group has to be defined, but not both are allowed at the same time.<br/>When emtpy group is defined in the request, all rigs will be affected with the specified action.<br/>Action can be applied on one mining device on single device. In that case device id must be in the request along with rigid. Device id is not allowed to be request with group id.<br/>When setting power mode, option list must contains one of the following values: HIGH, MEDIUM or LOW.",
+        "operationId": "updateRigsStatus2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusUpdateData"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "MARI": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/mining/rigs": {
+      "get": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "RIGS",
+        "description": "List rigs and their statuses. Path parameter filters rigs by group. When path is empty, rigs from root group are returned. Rigs can be sorted according to sort parameter.",
+        "operationId": "getRigs",
+        "parameters": [
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Size",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 25
+            },
+            "example": 25
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            },
+            "example": 0
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "description": "Path",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "NAME",
+              "enum": [
+                "NAME",
+                "PROFITABILITY",
+                "ACTIVE",
+                "INACTIVE"
+              ]
+            },
+            "example": "PROFITABILITY"
+          },
+          {
+            "name": "system",
+            "in": "query",
+            "description": "System",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "NHM,NHOS,NHQM"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Status",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Mining,Offline"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MiningRigGroup"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "VMDS": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/mining/rigs2": {
+      "get": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "RIGS",
+        "description": "List rigs and their statuses. Path parameter filters rigs by group. When path is empty, rigs from root group are returned. Rigs can be sorted according to sort parameter.",
+        "operationId": "getRigs2",
+        "parameters": [
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Size",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 25
+            },
+            "example": 25
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            },
+            "example": 0
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "description": "Path",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Sort",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "NAME",
+              "enum": [
+                "NAME",
+                "PROFITABILITY",
+                "ACTIVE",
+                "INACTIVE"
+              ]
+            },
+            "example": "PROFITABILITY"
+          },
+          {
+            "name": "system",
+            "in": "query",
+            "description": "System",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "NHM,NHOS,NHQM"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Status",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Mining,Offline"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MiningRigGroup"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "VMDS": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/mining/rigs2/exportOffline": {
+      "get": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "RIGS",
+        "description": "List rigs and their statuses. Path parameter filters rigs by group. When path is empty, rigs from root group are returned. Rigs can be sorted according to sort parameter.",
+        "operationId": "getRigs2ExportOffline",
+        "parameters": [
+          {
+            "name": "path",
+            "in": "query",
+            "description": "Path",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MiningRigStatsTimeline"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "VMDS": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/mining/rigs/stats/unpaid": {
+      "get": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "MINER STATISTICS",
+        "description": "Get statistical streams for all mining rigs. Result consists of following streams:<br/><lu><li>Timestamp in milliseconds since 1.1.1970</li><li>Algorithm code</li><li>Total unpaid amount</li><li>Total unpaid amount for the algorithm</li><li>Profitability</li><li>Balance</li></lu>",
+        "operationId": "getRigStatsUnpaid",
+        "parameters": [
+          {
+            "name": "afterTimestamp",
+            "in": "query",
+            "description": "After timestamp (inclusive, default: now - 7 days)",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1603023402000
+          },
+          {
+            "name": "beforeTimestamp",
+            "in": "query",
+            "description": "Before timestamp (exclusive, default: now)",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1603109802000
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MiningRigStatsTimeline"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "VMDS": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/mining/rigs/stats/history": {
+      "get": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "EARNINGS HISTORY",
+        "description": "Get daily earnings history for selected time range. Algorithm code can be found in <a href=\"/rest/get-main-api-v2-public-buy-info\">buy info</a> endpoint. Result consists of following streams:<br/><lu><li>Timestamp in milliseconds since 1.1.1970</li><li>Algorithm</li><li>Accepted speed</li><li>Rejected speed</li><li>Hashrate</li><li>Percent of rejected shares</li><li>Earnings amount (BTC)</li><li>Time available (seconds)</li></lu>",
+        "operationId": "getRigStatsHistory",
+        "parameters": [
+          {
+            "name": "algorithm",
+            "in": "query",
+            "description": "Algorithm code (optional)",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "example": 20
+          },
+          {
+            "name": "afterTimestamp",
+            "in": "query",
+            "description": "After timestamp (inclusive, default: now - 7 days)",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1603023402000
+          },
+          {
+            "name": "beforeTimestamp",
+            "in": "query",
+            "description": "Before timestamp (exclusive, default: now)",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1603109802000
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MiningRigStatsTimeline"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "VMDS": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/mining/rigs/stats/data": {
+      "get": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "LIST OF DAILY EARNINGS",
+        "description": "List of earnings per day.",
+        "operationId": "getRigStatsData",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "example": 0
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "example": 25
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RigAlgoAmountStatsList"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "VMDS": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/mining/rigs/stats/data/algo": {
+      "get": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "LIST OF DAILY EARNINGS PER ALGORITHM",
+        "description": "List of earnings, hashrate, uptime, rejects per day per algorithm.",
+        "operationId": "getRigStatsDataAlgo",
+        "parameters": [
+          {
+            "name": "algorithm",
+            "in": "query",
+            "description": "Algorithm",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "example": 20
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "example": 0
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Limit",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "example": 20
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RigAlgoAmountStats"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "VMDS": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/mining/rigs/stats/avg": {
+      "get": {
+        "tags": [
+          "mining-endpoint"
+        ],
+        "operationId": "getRigsStatsAvg",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MiningRigStatsTimeline"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/mining/rigs/stats/algo": {
+      "get": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "MINER STATISTICS",
+        "description": "Get statistical streams for all mining rigs for selected algorithm. Algorithm code can be found in <a href=\"/rest/get-main-api-v2-public-buy-info\">buy info</a> endpoint. Result consists of following streams:<br/><lu><li>Timestamp in milliseconds since 1.1.1970</li><li>Accepted speed</li><li>Rejected speed - share above target</li><li>Rejected speed - stale shares</li><li>Rejected speed - duplicate shares</li><li>Rejected speed - invalid ntime</li><li>Rejected speed - other issues</li><li>Profitability</li></lu>",
+        "operationId": "getRigStatsAlgo",
+        "parameters": [
+          {
+            "name": "algorithm",
+            "in": "query",
+            "description": "Algorithm for stats",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "example": 20
+          },
+          {
+            "name": "afterTimestamp",
+            "in": "query",
+            "description": "After timestamp (inclusive, default: now - 7 days)",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1603023402000
+          },
+          {
+            "name": "beforeTimestamp",
+            "in": "query",
+            "description": "Before timestamp (exclusive, default: now)",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1603109802000
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MiningRigStatsTimeline"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "VMDS": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/mining/rigs/payouts": {
+      "get": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "PAYOUTS",
+        "description": "Get list of payouts. ",
+        "operationId": "getRigsPayouts",
+        "parameters": [
+          {
+            "name": "beforeTimestamp",
+            "in": "query",
+            "description": "Before timestamp in milliseconds from 1.1.1970 (default: from now)",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 255135600000000
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Size",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 25
+            },
+            "example": 10
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            },
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionList"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "VBTD": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/mining/rigs/events": {
+      "get": {
+        "tags": [
+          "mining-endpoint"
+        ],
+        "operationId": "getMiningEvents",
+        "parameters": [
+          {
+            "name": "beforeTimestamp",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "uniqueItems": true,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MinerEventList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/mining/rigs/events/counter": {
+      "get": {
+        "tags": [
+          "mining-endpoint"
+        ],
+        "operationId": "getMiningEvents_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "format": "int32"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/mining/rigs/events/clear": {
+      "get": {
+        "tags": [
+          "mining-endpoint"
+        ],
+        "operationId": "clearMinerEvents",
+        "parameters": [
+          {
+            "name": "severity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "uniqueItems": true,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/mining/rigs/activeWorkers": {
+      "get": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "ACTIVE WORKERS",
+        "description": "Get a list of active worker.",
+        "operationId": "getActiveWorkers",
+        "parameters": [
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Number of elements per page",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100
+            },
+            "example": 100
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            },
+            "example": 0
+          },
+          {
+            "name": "sortParameter",
+            "in": "query",
+            "description": "Sort parameter",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "RIG_NAME",
+              "enum": [
+                "RIG_NAME",
+                "TIME",
+                "MARKET",
+                "ALGORITHM",
+                "UNPAID_AMOUNT",
+                "DIFFICULTY",
+                "SPEED_ACCEPTED",
+                "SPEED_REJECTED",
+                "PROFITABILITY"
+              ]
+            },
+            "example": "RIG_NAME"
+          },
+          {
+            "name": "sortDirection",
+            "in": "query",
+            "description": "Sort direction",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "ASC",
+              "enum": [
+                "ASC",
+                "DESC"
+              ]
+            },
+            "example": "ASC"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActiveWorkers"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "VMDS": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/mining/rig2/{rigId}": {
+      "get": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "RIG DETAILS",
+        "description": "Get mining rig detailed information for selected rig.",
+        "operationId": "getRig2",
+        "parameters": [
+          {
+            "name": "rigId",
+            "in": "path",
+            "description": "Consolidated rigId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MiningRig2"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "VMDS": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/mining/rig/stats/unpaid": {
+      "get": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "RIG STATISTICS",
+        "description": "Get statistical streams for selected rig. Result consists of following streams:<br/><lu><li>Timestamp in milliseconds since 1.1.1970</li><li>Algorithm code</li><li>Total unpaid amount</li><li>Total unpaid amount for the algorithm</li><li>Profitability</li></lu>",
+        "operationId": "getRigStatsUnpaid_1",
+        "parameters": [
+          {
+            "name": "rigId",
+            "in": "query",
+            "description": "Consolidated rigId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "0-5FUrxukpBVCdw8ia-zqTaA"
+          },
+          {
+            "name": "afterTimestamp",
+            "in": "query",
+            "description": "After timestamp in milliseconds since 1.1.1970 (inclusive, default: now - 1 days)",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1603023402000
+          },
+          {
+            "name": "beforeTimestamp",
+            "in": "query",
+            "description": "Before timestamp in milliseconds since 1.1.1970 (exclusive)",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1603109802000
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MiningRigStatsTimeline"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "VMDS": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/mining/rig/stats/algo": {
+      "get": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "RIG STATISTICS",
+        "description": "Get statistical streams for selected rigs and selected algorithm. Algorithm code can be found in <a href=\"/rest/get-main-api-v2-public-buy-info\">buy info</a> endpoint. Result consists of following streams:<br/><lu><li>Timestamp in milliseconds since 1.1.1970</li><li>Total unpaid amount</li><li>Accepted speed</li><li>Rejected speed - share above target</li><li>Rejected speed - stale shares</li><li>Rejected speed - duplicate shares</li><li>Rejected speed - invalid ntime</li><li>Rejected speed - other issues</li><li>Profitability</li></lu>",
+        "operationId": "getRigStatsAlgo_1",
+        "parameters": [
+          {
+            "name": "rigId",
+            "in": "query",
+            "description": "Consolidated rigId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "0-zrp8aBftZl24BKOWqrW22g"
+          },
+          {
+            "name": "algorithm",
+            "in": "query",
+            "description": "Algorithm code",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "example": 20
+          },
+          {
+            "name": "afterTimestamp",
+            "in": "query",
+            "description": "After timestamp (inclusive, default: now - 1 days)",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1603023402000
+          },
+          {
+            "name": "beforeTimestamp",
+            "in": "query",
+            "description": "Before timestamp (exclusive)",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1603109802000
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MiningRigStatsTimeline"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "VMDS": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/mining/groups/list": {
+      "get": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "GROUPS",
+        "description": "List of groups with list of rigs in the groups. When extendedResponse is set to true, response contains number of total and active devices for each rig and group.",
+        "operationId": "getGroups",
+        "parameters": [
+          {
+            "name": "extendedResponse",
+            "in": "query",
+            "description": "Extended Response",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupList"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "VMDS": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/mining/algo/stats": {
+      "get": {
+        "tags": [
+          "Miner private"
+        ],
+        "summary": "RIG STATISTICS",
+        "description": "List mining algos with basic statistics for organization (and for rig id if specified).",
+        "operationId": "getAlgoStatistics",
+        "parameters": [
+          {
+            "name": "rigId",
+            "in": "query",
+            "description": "Rig Id",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlgorithmsBasicStats"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "VMDS": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v2/health": {
+      "get": {
+        "tags": [
+          "health-monitoring-endpoint"
+        ],
+        "operationId": "underTowHealth",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "StatusUpdateData": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "description": "Mining rig group. When group is empty, all rigs are affected.",
+            "example": "Group1"
+          },
+          "rigId": {
+            "type": "string",
+            "description": "Rig id",
+            "example": "0-qyXq9K7-X1a-4JShWhk8yQ"
+          },
+          "deviceId": {
+            "type": "string",
+            "description": "Device id",
+            "example": "2-kEIGrUkd0FyYppOSH5l4cw"
+          },
+          "action": {
+            "type": "string",
+            "description": "Action",
+            "example": "START",
+            "enum": [
+              "START",
+              "STOP",
+              "POWER_MODE"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "description": "List of options",
+            "example": [
+              "MEDIUM"
+            ],
+            "items": {
+              "type": "string",
+              "description": "List of options",
+              "example": "[\"MEDIUM\"]"
+            }
+          }
+        },
+        "description": "Update structure"
+      },
+      "SuccessResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Success"
+          },
+          "message": {
+            "type": "string",
+            "description": "Message"
+          },
+          "successType": {
+            "type": "string",
+            "description": "SuccessType",
+            "enum": [
+              "SUCCESSFUL",
+              "PARTIAL_SUCCESS",
+              "NOT_SUCCESSFUL"
+            ]
+          }
+        }
+      },
+      "Action": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "displayGroup": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AlgorithmsSpeed": {
+        "type": "object",
+        "properties": {
+          "algorithm": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "speed": {
+            "type": "number",
+            "format": "float"
+          }
+        }
+      },
+      "DeviceMandatoryDynamicValue": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "algorithmsSpeed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AlgorithmsSpeed"
+            }
+          }
+        }
+      },
+      "DeviceMandatoryMutableValue": {
+        "type": "object",
+        "properties": {
+          "targetState": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "DeviceStaticValue": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "deviceClass": {
+            "type": "string"
+          }
+        }
+      },
+      "DeviceStatusV4": {
+        "type": "object",
+        "properties": {
+          "dsv": {
+            "$ref": "#/components/schemas/DeviceStaticValue"
+          },
+          "mdv": {
+            "$ref": "#/components/schemas/DeviceMandatoryDynamicValue"
+          },
+          "mmv": {
+            "$ref": "#/components/schemas/DeviceMandatoryMutableValue"
+          },
+          "osv": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OptionalStaticValue"
+            }
+          },
+          "odv": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OptionalDynamicValue"
+            }
+          },
+          "omv": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MutableValue"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            }
+          }
+        }
+      },
+      "MinerMandatoryDynamicValue": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "MinerMandatoryMutableValue": {
+        "type": "object",
+        "properties": {
+          "targetState": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "workerName": {
+            "type": "string"
+          }
+        }
+      },
+      "MiningAlgorithmSpeed": {
+        "type": "object",
+        "properties": {
+          "algorithm": {
+            "type": "string",
+            "description": "Algorithm",
+            "enum": [
+              "SCRYPT",
+              "SHA256",
+              "SCRYPTNF",
+              "X11",
+              "X13",
+              "KECCAK",
+              "X15",
+              "NIST5",
+              "NEOSCRYPT",
+              "LYRA2RE",
+              "WHIRLPOOLX",
+              "QUBIT",
+              "QUARK",
+              "AXIOM",
+              "LYRA2REV2",
+              "SCRYPTJANENF16",
+              "BLAKE256R8",
+              "BLAKE256R14",
+              "BLAKE256R8VNL",
+              "HODL",
+              "DAGGERHASHIMOTO",
+              "DECRED",
+              "CRYPTONIGHT",
+              "LBRY",
+              "EQUIHASH",
+              "PASCAL",
+              "X11GOST",
+              "SIA",
+              "BLAKE2S",
+              "SKUNK",
+              "CRYPTONIGHTV7",
+              "CRYPTONIGHTHEAVY",
+              "LYRA2Z",
+              "X16R",
+              "CRYPTONIGHTV8",
+              "SHA256ASICBOOST",
+              "ZHASH",
+              "BEAM",
+              "GRINCUCKAROO29",
+              "GRINCUCKATOO31",
+              "LYRA2REV3",
+              "CRYPTONIGHTR",
+              "CUCKOOCYCLE",
+              "GRINCUCKAROOD29",
+              "BEAMV2",
+              "X16RV2",
+              "RANDOMXMONERO",
+              "EAGLESONG",
+              "CUCKAROOM",
+              "GRINCUCKATOO32",
+              "HANDSHAKE",
+              "KAWPOW",
+              "CUCKAROO29BFC",
+              "BEAMV3",
+              "CUCKAROOZ29",
+              "OCTOPUS",
+              "AUTOLYKOS",
+              "ZELHASH",
+              "KADENA",
+              "ETCHASH",
+              "VERUSHASH",
+              "KHEAVYHASH",
+              "NEXAPOW",
+              "IRONFISH",
+              "KARLSENHASH",
+              "ALEPHIUM",
+              "FISHHASH",
+              "PYRINHASH",
+              "XELISHASHV2",
+              "ZKSNARK",
+              "FOMA_SHA256ASICBOOST",
+              "SHA256ASICBOOST_USDT",
+              "FOMA_SHA256ASICBOOST_USDT"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "description": "Title"
+          },
+          "speed": {
+            "type": "number",
+            "description": "Mining algorithm speed"
+          },
+          "displaySuffix": {
+            "type": "string",
+            "description": "Display suffix"
+          }
+        },
+        "description": "Mining speeds"
+      },
+      "MiningDevice": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "MiningDevice id"
+          },
+          "name": {
+            "type": "string",
+            "description": "MiningDevice name"
+          },
+          "deviceType": {
+            "$ref": "#/components/schemas/TranslatedEnumDeviceType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TranslatedEnumMiningDeviceWorkingStatus"
+          },
+          "temperature": {
+            "type": "number",
+            "description": "Current temperature of mining device",
+            "format": "float"
+          },
+          "load": {
+            "type": "number",
+            "description": "Load of mining device (in %)",
+            "format": "float"
+          },
+          "revolutionsPerMinute": {
+            "type": "number",
+            "description": "Mining device fan RPM",
+            "format": "float"
+          },
+          "revolutionsPerMinutePercentage": {
+            "type": "number",
+            "description": "Mining device fan speed percentage",
+            "format": "float"
+          },
+          "powerMode": {
+            "$ref": "#/components/schemas/TranslatedEnumMiningDevicePowerMode"
+          },
+          "powerUsage": {
+            "type": "number",
+            "description": "Mining device power usage",
+            "format": "float"
+          },
+          "speeds": {
+            "type": "array",
+            "description": "Mining speeds",
+            "items": {
+              "$ref": "#/components/schemas/MiningAlgorithmSpeed"
+            }
+          },
+          "intensity": {
+            "$ref": "#/components/schemas/TranslatedEnumMiningDeviceIntensity"
+          },
+          "nhqm": {
+            "type": "string",
+            "description": "NHQM string"
+          }
+        },
+        "description": "List of devices (MiningDeviceJSON)"
+      },
+      "MiningRig2": {
+        "type": "object",
+        "properties": {
+          "rigId": {
+            "type": "string",
+            "description": "consolidated rigId (part of RIG identity, see {@link RigIdentifier#getRigId()})"
+          },
+          "type": {
+            "type": "string",
+            "description": "Rig type",
+            "enum": [
+              "MANAGED",
+              "UNMANAGED"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Worker Name (optional)"
+          },
+          "statusTime": {
+            "type": "integer",
+            "description": "The timestamp (EPOCH millis) of this status",
+            "format": "int64"
+          },
+          "joinTime": {
+            "type": "integer",
+            "description": "The timestamp (EPOCH seconds) of RIG joining",
+            "format": "int64"
+          },
+          "minerStatus": {
+            "type": "string",
+            "description": "Miner status (passed directly from NHM)",
+            "enum": [
+              "\"BENCHMARKING\"",
+              "\"MINING\"",
+              "\"STOPPED\"",
+              "\"OFFLINE\"",
+              "\"ERROR\"",
+              "\"PENDING\"",
+              "\"DISABLED\"",
+              "\"TRANSFERRED\"",
+              "\"TESTING\"",
+              "\"UNKNOWN\""
+            ]
+          },
+          "groupName": {
+            "type": "string",
+            "description": "Group name"
+          },
+          "unpaidAmount": {
+            "type": "number",
+            "description": "Mining rig unpaid amount"
+          },
+          "notifications": {
+            "type": "array",
+            "description": "Mining rig notification settings",
+            "items": {
+              "type": "string",
+              "description": "Mining rig notification settings",
+              "enum": [
+                "UNKNOWN",
+                "RIG_OFFLINE",
+                "RIG_ERROR",
+                "UNRECOGNIZED"
+              ]
+            }
+          },
+          "softwareVersions": {
+            "type": "string",
+            "description": "Software versions used on rig. E.g.:  NHM3_WIN/3.0.0.5,EXCAVATOR/1.5.13a,XMR-STAK/2.5.1"
+          },
+          "devices": {
+            "type": "array",
+            "description": "List of devices (MiningDeviceJSON)",
+            "items": {
+              "$ref": "#/components/schemas/MiningDevice"
+            }
+          },
+          "cpuMiningEnabled": {
+            "type": "boolean",
+            "description": "CPU mining enabled"
+          },
+          "cpuExists": {
+            "type": "boolean",
+            "description": "Does rig contain CPU that is able to mine"
+          },
+          "stats": {
+            "type": "array",
+            "description": "Stats from stratum",
+            "items": {
+              "$ref": "#/components/schemas/MiningRigStats"
+            }
+          },
+          "profitability": {
+            "type": "number",
+            "description": "Rig profitability",
+            "format": "double"
+          },
+          "localProfitability": {
+            "type": "number",
+            "description": "Rig local profitability",
+            "format": "double"
+          },
+          "rigPowerMode": {
+            "type": "string",
+            "description": "Devices power mode",
+            "enum": [
+              "UNKNOWN",
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "MIXED"
+            ]
+          },
+          "v4": {
+            "$ref": "#/components/schemas/V4"
+          },
+          "hasV4Rigs": {
+            "type": "boolean",
+            "description": "NHMWS4 flag"
+          }
+        },
+        "description": "RIGs by consolidated rigId (part of RIG identity, see {@link RigIdentifier#getRigId()})"
+      },
+      "MiningRigGroup": {
+        "type": "object",
+        "properties": {
+          "groupName": {
+            "type": "string"
+          },
+          "minerStatuses": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "rigTypes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "totalRigs": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalProfitability": {
+            "type": "number",
+            "format": "double"
+          },
+          "groupPowerMode": {
+            "type": "string",
+            "enum": [
+              "UNKNOWN",
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "MIXED"
+            ]
+          },
+          "groupBundle": {
+            "type": "string"
+          },
+          "totalDevices": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "devicesStatuses": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "unpaidAmount": {
+            "type": "number"
+          },
+          "unpaidFallOverTotalAmount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "path": {
+            "type": "string",
+            "description": "Group path"
+          },
+          "btcAddress": {
+            "type": "string",
+            "description": "BTC address (part of RIG identity, see {@link RigIdentifier#getBtcAddress()})"
+          },
+          "nextPayoutTimestamp": {
+            "type": "string",
+            "description": "Next payout timestamp",
+            "format": "date-time"
+          },
+          "lastPayoutTimestamp": {
+            "type": "string",
+            "description": "Last payout timestamp",
+            "format": "date-time"
+          },
+          "miningRigGroups": {
+            "type": "array",
+            "description": "Groups of rigs",
+            "items": {
+              "$ref": "#/components/schemas/MiningRigGroup2"
+            }
+          },
+          "miningRigs": {
+            "type": "array",
+            "description": "RIGs by consolidated rigId (part of RIG identity, see {@link RigIdentifier#getRigId()})",
+            "items": {
+              "$ref": "#/components/schemas/MiningRig2"
+            }
+          },
+          "rigNhmVersions": {
+            "type": "array",
+            "description": "List of all versions used by user's rigs",
+            "items": {
+              "type": "string",
+              "description": "List of all versions used by user's rigs"
+            }
+          },
+          "externalAddress": {
+            "type": "boolean",
+            "description": "Is address external"
+          },
+          "totalProfitabilityLocal": {
+            "type": "number",
+            "description": "Total profitability of rigs in group or group's subgroup",
+            "format": "double"
+          },
+          "externalBalance": {
+            "type": "number",
+            "description": "Current balance for external btc address"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationInfo"
+          },
+          "previousDayEarnings": {
+            "type": "string",
+            "description": "Previous day earnings"
+          },
+          "hasV4Rigs": {
+            "type": "boolean",
+            "description": "NHMWS4 flag"
+          },
+          "payoutCurrency": {
+            "type": "string",
+            "description": "Payout exchange currency"
+          },
+          "payoutAmount": {
+            "type": "integer",
+            "description": "Minimal unpaid amount for payout",
+            "format": "int64"
+          },
+          "miningFee": {
+            "type": "number",
+            "description": "Mining fee"
+          },
+          "publicAddress": {
+            "$ref": "#/components/schemas/PublicAddress"
+          },
+          "totalSpeedAccepted": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "via": {
+            "type": "string"
+          }
+        },
+        "example": {
+          "pagination": {
+            "page": 0,
+            "totalPageCount": 1,
+            "size": 100
+          },
+          "totalDevices": 1,
+          "totalRigs": 1,
+          "externalBalance": "0.00046461",
+          "totalProfitabilityLocal": 0,
+          "nextPayoutTimestamp": "2020-10-12T20:00:00Z",
+          "unpaidAmount": "0.00000508",
+          "totalProfitability": 9.000394182612861e-07,
+          "miningRigGroups": [],
+          "miningRigs": [
+            {
+              "stats": [
+                {
+                  "timeConnected": 1602490067125,
+                  "speedRejectedR4NTime": 0,
+                  "xnsub": true,
+                  "algorithm": {
+                    "enumName": "SCRYPT",
+                    "description": "Scrypt"
+                  },
+                  "proxyId": 0,
+                  "speedRejectedTotal": 0,
+                  "speedRejectedR2Stale": 0,
+                  "speedAccepted": 1259.8570734933332,
+                  "profitability": 0,
+                  "speedRejectedR1Target": 0,
+                  "unpaidAmount": "0.00000007",
+                  "difficulty": 262144,
+                  "speedRejectedR5Other": 0,
+                  "statsTime": 1602527470000,
+                  "speedRejectedR3Duplicate": 0,
+                  "market": "USA"
+                }
+              ],
+              "name": "worker1",
+              "profitability": 9.000394182612861e-07,
+              "unpaidAmount": "0.00000508",
+              "notifications": [],
+              "rigId": "worker1",
+              "localProfitability": 0,
+              "minerStatus": "MINING",
+              "statusTime": 1602527470000,
+              "type": "UNMANAGED"
+            }
+          ],
+          "devicesStatuses": {
+            "MINING": 1
+          },
+          "rigTypes": {
+            "UNMANAGED": 1
+          },
+          "minerStatuses": {
+            "MINING": 1
+          },
+          "externalAddress": true,
+          "path": "",
+          "rigNhmVersions": [],
+          "btcAddress": "2NFVHDwJmCdwvqr3yzQLPsPXQE3pvaGxNHR"
+        }
+      },
+      "MiningRigGroup2": {
+        "type": "object",
+        "properties": {
+          "groupName": {
+            "type": "string",
+            "description": "Name of the group"
+          },
+          "minerStatuses": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "description": "Map of miner statuses with number of miners per status",
+              "format": "int32"
+            },
+            "description": "Map of miner statuses with number of miners per status"
+          },
+          "rigTypes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "description": "Map of rig types with number of rigs per type",
+              "format": "int32"
+            },
+            "description": "Map of rig types with number of rigs per type"
+          },
+          "totalRigs": {
+            "type": "integer",
+            "description": "Total number of rigs in group",
+            "format": "int32"
+          },
+          "totalProfitability": {
+            "type": "number",
+            "description": "Total profitability of rigs in group or group's subgroup",
+            "format": "double"
+          },
+          "totalProfitabilityLocal": {
+            "type": "number",
+            "format": "double"
+          },
+          "groupPowerMode": {
+            "type": "string",
+            "description": "Group power mode combined from all devices in group or group's subgroup",
+            "enum": [
+              "UNKNOWN",
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "MIXED"
+            ]
+          },
+          "groupBundle": {
+            "type": "string"
+          },
+          "totalDevices": {
+            "type": "integer",
+            "description": "Number of all devices in group",
+            "format": "int32"
+          },
+          "devicesStatuses": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "description": "List of all device statuses in group",
+              "format": "int32"
+            },
+            "description": "List of all device statuses in group"
+          },
+          "unpaidAmount": {
+            "type": "number",
+            "description": "Unpaid amount of rigs in group or group's subgroup"
+          },
+          "hasV4Rigs": {
+            "type": "boolean",
+            "description": "NHMWS4 flag"
+          },
+          "totalPower": {
+            "type": "number",
+            "description": "Total Power of a group (Watt)",
+            "format": "double"
+          },
+          "highestDeviceTemp": {
+            "type": "integer",
+            "description": "Highest Device temperature seen in group by rig/device (\u00b0C)",
+            "format": "int32"
+          },
+          "highestVramTemp": {
+            "type": "integer",
+            "description": "Highest Device temperature seen in group by rig/device (\u00b0C)",
+            "format": "int32"
+          },
+          "speedAccepted": {
+            "type": "array",
+            "description": "Total speed/algo running on the group",
+            "items": {
+              "$ref": "#/components/schemas/MiningAlgorithmSpeed"
+            }
+          }
+        },
+        "description": "Groups of rigs"
+      },
+      "MiningRigStats": {
+        "type": "object",
+        "properties": {
+          "statsTime": {
+            "type": "integer",
+            "description": "Last information fetch timestamp in milliseconds since 1.1.1970",
+            "format": "int64",
+            "example": 1602513790000
+          },
+          "market": {
+            "type": "string",
+            "description": "Market where the rig is mining",
+            "example": "USA",
+            "enum": [
+              "EU",
+              "USA",
+              "EU_N",
+              "USA_E",
+              "SA",
+              "ASIA"
+            ]
+          },
+          "algorithm": {
+            "$ref": "#/components/schemas/TranslatedEnumMiningAlgorithm"
+          },
+          "unpaidAmount": {
+            "type": "number",
+            "description": "Unpaid amount",
+            "example": 0
+          },
+          "difficulty": {
+            "type": "number",
+            "description": "Current rig difficulty",
+            "format": "double",
+            "example": 2.0
+          },
+          "proxyId": {
+            "type": "integer",
+            "description": "Id of proxy where rig is connected",
+            "format": "int32",
+            "example": 1
+          },
+          "timeConnected": {
+            "type": "integer",
+            "description": "Connection timestamp in milliseconds since 1.1.1970",
+            "format": "int64",
+            "example": 1602490066497
+          },
+          "xnsub": {
+            "type": "boolean",
+            "description": "Rig uses xn subscription",
+            "example": true
+          },
+          "speedAccepted": {
+            "type": "number",
+            "description": "Accepted speed",
+            "format": "double",
+            "example": 0.6012862464000001
+          },
+          "speedRejectedR1Target": {
+            "type": "number",
+            "description": "Rejected speed - share above target",
+            "format": "double",
+            "example": 0.0
+          },
+          "speedRejectedR2Stale": {
+            "type": "number",
+            "description": "Rejected speed - stale shares",
+            "format": "double",
+            "example": 0.0
+          },
+          "speedRejectedR3Duplicate": {
+            "type": "number",
+            "description": "Rejected speed - duplicate jobs",
+            "format": "double",
+            "example": 0.0
+          },
+          "speedRejectedR4NTime": {
+            "type": "number",
+            "description": "Rejected speed - incorrect ntime",
+            "format": "double",
+            "example": 0.0
+          },
+          "speedRejectedR5Other": {
+            "type": "number",
+            "description": "Rejected speed - other reasons",
+            "format": "double",
+            "example": 0.0
+          },
+          "speedRejectedTotal": {
+            "type": "number",
+            "description": "Rejected speed - total",
+            "format": "double",
+            "example": 0.0
+          },
+          "profitability": {
+            "type": "number",
+            "description": "Rig profitability",
+            "format": "double",
+            "example": 4.0110877778803107e-10
+          }
+        },
+        "description": "Stats from stratum"
+      },
+      "MutableValue": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "displayGroup": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "displayUnit": {
+            "type": "string"
+          },
+          "defaultValue": {
+            "$ref": "#/components/schemas/VariantValue"
+          },
+          "range": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VariantValue"
+            }
+          },
+          "value": {
+            "$ref": "#/components/schemas/VariantValue"
+          }
+        }
+      },
+      "OptionalDynamicValue": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "OptionalStaticValue": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "PaginationInfo": {
+        "type": "object",
+        "properties": {
+          "size": {
+            "type": "integer",
+            "description": "Page size",
+            "format": "int32",
+            "example": 100
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number (first page is 0)",
+            "format": "int32",
+            "example": 0
+          },
+          "totalPageCount": {
+            "type": "integer",
+            "description": "Total page count",
+            "format": "int32",
+            "example": 5
+          }
+        },
+        "description": "PaginationInfoJSON: pagination"
+      },
+      "PublicAddress": {
+        "type": "object",
+        "properties": {
+          "isPublic": {
+            "type": "boolean"
+          },
+          "publicCode": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "TranslatedEnumDeviceType": {
+        "type": "object",
+        "properties": {
+          "enumName": {
+            "type": "string",
+            "description": "Name",
+            "enum": [
+              "UNKNOWN",
+              "NVIDIA",
+              "AMD",
+              "CPU"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Translated description"
+          }
+        },
+        "description": "Device type"
+      },
+      "TranslatedEnumMiningAlgorithm": {
+        "type": "object",
+        "properties": {
+          "enumName": {
+            "type": "string",
+            "description": "Name",
+            "enum": [
+              "SCRYPT",
+              "SHA256",
+              "SCRYPTNF",
+              "X11",
+              "X13",
+              "KECCAK",
+              "X15",
+              "NIST5",
+              "NEOSCRYPT",
+              "LYRA2RE",
+              "WHIRLPOOLX",
+              "QUBIT",
+              "QUARK",
+              "AXIOM",
+              "LYRA2REV2",
+              "SCRYPTJANENF16",
+              "BLAKE256R8",
+              "BLAKE256R14",
+              "BLAKE256R8VNL",
+              "HODL",
+              "DAGGERHASHIMOTO",
+              "DECRED",
+              "CRYPTONIGHT",
+              "LBRY",
+              "EQUIHASH",
+              "PASCAL",
+              "X11GOST",
+              "SIA",
+              "BLAKE2S",
+              "SKUNK",
+              "CRYPTONIGHTV7",
+              "CRYPTONIGHTHEAVY",
+              "LYRA2Z",
+              "X16R",
+              "CRYPTONIGHTV8",
+              "SHA256ASICBOOST",
+              "ZHASH",
+              "BEAM",
+              "GRINCUCKAROO29",
+              "GRINCUCKATOO31",
+              "LYRA2REV3",
+              "CRYPTONIGHTR",
+              "CUCKOOCYCLE",
+              "GRINCUCKAROOD29",
+              "BEAMV2",
+              "X16RV2",
+              "RANDOMXMONERO",
+              "EAGLESONG",
+              "CUCKAROOM",
+              "GRINCUCKATOO32",
+              "HANDSHAKE",
+              "KAWPOW",
+              "CUCKAROO29BFC",
+              "BEAMV3",
+              "CUCKAROOZ29",
+              "OCTOPUS",
+              "AUTOLYKOS",
+              "ZELHASH",
+              "KADENA",
+              "ETCHASH",
+              "VERUSHASH",
+              "KHEAVYHASH",
+              "NEXAPOW",
+              "IRONFISH",
+              "KARLSENHASH",
+              "ALEPHIUM",
+              "FISHHASH",
+              "PYRINHASH",
+              "XELISHASHV2",
+              "ZKSNARK",
+              "FOMA_SHA256ASICBOOST",
+              "SHA256ASICBOOST_USDT",
+              "FOMA_SHA256ASICBOOST_USDT"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Translated description"
+          }
+        },
+        "description": "Mining algorithm that is currently used in rig"
+      },
+      "TranslatedEnumMiningDeviceIntensity": {
+        "type": "object",
+        "properties": {
+          "enumName": {
+            "type": "string",
+            "description": "Name",
+            "enum": [
+              "UNKNOWN",
+              "LOW",
+              "HIGH"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Translated description"
+          }
+        },
+        "description": "Intensity"
+      },
+      "TranslatedEnumMiningDevicePowerMode": {
+        "type": "object",
+        "properties": {
+          "enumName": {
+            "type": "string",
+            "description": "Name",
+            "enum": [
+              "UNKNOWN",
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "MIXED"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Translated description"
+          }
+        },
+        "description": "Mining device power setting"
+      },
+      "TranslatedEnumMiningDeviceWorkingStatus": {
+        "type": "object",
+        "properties": {
+          "enumName": {
+            "type": "string",
+            "description": "Name",
+            "enum": [
+              "UNKNOWN",
+              "DISABLED",
+              "INACTIVE",
+              "MINING",
+              "BENCHMARKING",
+              "ERROR",
+              "PENDING",
+              "OFFLINE",
+              "TESTING"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Translated description"
+          }
+        },
+        "description": "MiningDevice working status"
+      },
+      "V4": {
+        "type": "object",
+        "properties": {
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mdv": {
+            "$ref": "#/components/schemas/MinerMandatoryDynamicValue"
+          },
+          "mmv": {
+            "$ref": "#/components/schemas/MinerMandatoryMutableValue"
+          },
+          "osv": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OptionalStaticValue"
+            }
+          },
+          "odv": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OptionalDynamicValue"
+            }
+          },
+          "omv": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MutableValue"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            }
+          },
+          "devices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceStatusV4"
+            }
+          }
+        },
+        "description": "NHMWS4 statuses"
+      },
+      "VariantValue": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "DataTypesUnknown",
+              "DataTypesInteger",
+              "DataTypesBoolean",
+              "DataTypesString",
+              "DataTypesEnum"
+            ]
+          },
+          "intValue": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "boolValue": {
+            "type": "boolean"
+          },
+          "stringValue": {
+            "type": "string"
+          },
+          "enumValue": {
+            "type": "string"
+          }
+        }
+      },
+      "MiningRigStatsTimeline": {
+        "type": "object",
+        "properties": {
+          "columns": {
+            "type": "array",
+            "description": "Column definition of statistical streams",
+            "items": {
+              "type": "string",
+              "description": "Column definition of statistical streams"
+            }
+          },
+          "data": {
+            "type": "array",
+            "description": "Statistical data",
+            "items": {
+              "type": "array",
+              "description": "Statistical data",
+              "items": {
+                "type": "object",
+                "description": "Statistical data"
+              }
+            }
+          }
+        },
+        "example": {
+          "columns": [
+            "time",
+            "algo",
+            "unpaid_total_amount",
+            "unpaid_algo_amount",
+            "profitability",
+            "balance",
+            "delta_amount"
+          ],
+          "data": [
+            [
+              1602528000000,
+              0,
+              5.18e-06,
+              7e-08,
+              9.475961146660826e-06,
+              0,
+              0
+            ],
+            [
+              1602528000000,
+              3,
+              5.18e-06,
+              2.2e-07,
+              9.475961146660826e-06,
+              0,
+              1
+            ],
+            [
+              1601923500000,
+              53,
+              8.685e-05,
+              7.425e-05,
+              4.878825729289759e-05,
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "RigAlgoAmountStatsList": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "algos": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "totalEarnings": {
+            "type": "number"
+          }
+        }
+      },
+      "RigAlgoAmountStats": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "algo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hashrate": {
+            "type": "number",
+            "format": "double"
+          },
+          "speedAccepted": {
+            "type": "number",
+            "format": "double"
+          },
+          "speedRejected": {
+            "type": "number",
+            "format": "double"
+          },
+          "rejectedShares": {
+            "type": "number"
+          },
+          "earnings": {
+            "type": "number"
+          },
+          "timeAvailable": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "HashpowerEarningJSON": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id of the transaction",
+            "format": "uuid",
+            "example": "4f34e103-6c30-4909-b3a1-11adfe5a66f7"
+          },
+          "created": {
+            "type": "integer",
+            "description": "Transaction creation timestamp in milliseconds since 1.1.1970",
+            "format": "int64",
+            "example": 1602530593
+          },
+          "currency": {
+            "$ref": "#/components/schemas/TranslatedEnumCurrency"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Transaction amount",
+            "example": 0.001
+          },
+          "metadata": {
+            "type": "string",
+            "description": "Transation metadata",
+            "example": "{}"
+          },
+          "accountType": {
+            "$ref": "#/components/schemas/TranslatedEnumAccountType"
+          },
+          "feeAmount": {
+            "type": "number",
+            "description": "Fee amount",
+            "example": 1e-05
+          },
+          "feeMetadata": {
+            "type": "string",
+            "description": "Fee metadata",
+            "example": "{\\\"walletType\\\":\\\"BITGO\\\",\\\"isExternalMiner\\\":true,\\\"externalWithdrawFee\\\":0.00001210,\\\"externalMiningFee\\\":0.00002079,\\\"miningFeeAccountType\\\":\\\"HASHPOWER_PAYOUT_FEE\\\",\\\"miningFeeAccount\\\":\\\"cc0d85d7-e99c-429a-8224-fa31b0f883b6\\\",\\\"twoFA\\\":false,\\\"twoFASince\\\":0}"
+          }
+        }
+      },
+      "TransactionList": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HashpowerEarningJSON"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationInfo"
+          }
+        }
+      },
+      "TranslatedEnumAccountType": {
+        "type": "object",
+        "properties": {
+          "enumName": {
+            "type": "string",
+            "description": "Name",
+            "enum": [
+              "USER",
+              "USER_EXCHANGE_PENDING",
+              "USER_WITHDRAWAL_PENDING",
+              "USER_DEBT",
+              "EXCHANGE_FEE",
+              "HASHPOWER_ORDERS",
+              "HASHPOWER_PAYOUTS",
+              "HASHPOWER_ORDER_FEE",
+              "HASHPOWER_PAYOUT_FEE",
+              "WALLET_BITGO_BLOCKCHAIN",
+              "WALLET_BITGO_DEPOSIT_PENDING",
+              "WALLET_BITGO_DEPOSIT_CONFIRMED",
+              "WALLET_BITGO_DEPOSITS_FEES",
+              "WALLET_BITGO_DEPOSIT_CONFISCATED",
+              "WALLET_BITGO_DEPOSIT_UNASSIGNED",
+              "WALLET_BITGO_WITHDRAWAL_PENDING",
+              "WALLET_BITGO_WITHDRAWAL_CONFIRMED",
+              "WALLET_BITGO_WITHDRAWALS_FEES",
+              "WALLET_COINBASE_BLOCKCHAIN",
+              "WALLET_COINBASE_WITHDRAWAL_PENDING",
+              "WALLET_COINBASE_WITHDRAWALS_FEES",
+              "WALLET_COINBASE_DEPOSIT_PENDING",
+              "WALLET_COINBASE_DEPOSIT_CONFIRMED",
+              "WALLET_COINBASE_DEPOSIT_UNASSIGNED",
+              "WALLET_PAYEER_WITHDRAWAL_PENDING",
+              "WALLET_PAYEER_WITHDRAWALS_FEES",
+              "TESTING",
+              "WALLET_BITGO_WITHDRAWAL_UNASSIGNED",
+              "WALLET_KRIPTOMAT_DEPOSIT_UNASSIGNED",
+              "WALLET_KRIPTOMAT_DEPOSIT_FEES",
+              "WALLET_KRIPTOMAT_WITHDRAWAL_PENDING",
+              "WALLET_KRIPTOMAT_WITHDRAWAL_FEES",
+              "WALLET_BLOCKCHAIN_DEPOSIT_PENDING",
+              "WALLET_BLOCKCHAIN_DEPOSITS_FEES",
+              "WALLET_BLOCKCHAIN_DEPOSIT_UNASSIGNED",
+              "WALLET_BLOCKCHAIN_WITHDRAWAL_PENDING",
+              "WALLET_BLOCKCHAIN_WITHDRAWALS_FEES",
+              "WALLET_LIGHTNING_DEPOSIT_UNASSIGNED",
+              "WALLET_LIGHTNING_WITHDRAWAL_PENDING",
+              "WALLET_LIGHTNING_WITHDRAWALS_FEES",
+              "WALLET_LIGHTNING_DEPOSITS_FEES",
+              "WALLET_MULTISIG_DEPOSIT_UNASSIGNED",
+              "WALLET_MULTISIG_DEPOSITS_FEES",
+              "WALLET_MULTISIG_WITHDRAWALS_FEES",
+              "TOKEN_WITHDRAWAL_FEE_PENDING",
+              "WALLET_MULTISIG_DEPOSIT_FEES",
+              "CHARITY",
+              "HASHPOWER_ORDERS_PENDING",
+              "USER_FEE",
+              "USER_MNG_FEE",
+              "USER_EX_FEE",
+              "WALLET_BITGO_REFUND_UNASSIGNED",
+              "WALLET_BLOCKCHAIN_REFUND_UNASSIGNED",
+              "WALLET_MULTISIG_REFUND_UNASSIGNED",
+              "ADMIN_SERVICE_FEE",
+              "MINING_AFFILIATE_FEE",
+              "WALLET_FIREBLOCKS_DEPOSITS_FEES",
+              "WALLET_FIREBLOCKS_DEPOSIT_UNASSIGNED",
+              "WALLET_FIREBLOCKS_WITHDRAWALS_FEES",
+              "WALLET_FIREBLOCKS_WITHDRAWAL_UNASSIGNED",
+              "WITHHELD",
+              "SOLO_REWARD",
+              "WALLET_WITHDRAWALS_FEES",
+              "WALLET_DEPOSITS_FEES",
+              "SOLO_REWARD_FEE",
+              "SOLO_REWARD_FEE_GEO",
+              "WALLET_FIREBLOCKS_REFUND_UNASSIGNED",
+              "EXCHANGE_FEE_UAB",
+              "WALLET_DEPOSITS_DEPRECATED_FEES",
+              "SOLO_SHARED_RESERVED",
+              "COUPON_RESERVED",
+              "MERCHANT_FEE",
+              "WALLET_NEXPAY_DEPOSIT_UNASSIGNED",
+              "WALLET_NEXPAY_DEPOSIT_FEES",
+              "WALLET_NEXPAY_WITHDRAWAL_PENDING",
+              "WALLET_NEXPAY_WITHDRAWAL_FEES",
+              "MASS_BUY_RESERVED",
+              "WALLET_MAERKIBAUMAN_DEPOSIT_UNASSIGNED",
+              "WALLET_MAERKIBAUMAN_DEPOSIT_FEES",
+              "WALLET_MAERKIBAUMAN_WITHDRAWAL_PENDING",
+              "WALLET_MAERKIBAUMAN_WITHDRAWAL_FEES",
+              "WALLET_NEXPAY_CORPORATE_DEPOSIT_UNASSIGNED",
+              "WALLET_NEXPAY_CORPORATE_DEPOSIT_FEES",
+              "WALLET_NEXPAY_CORPORATE_WITHDRAWAL_PENDING",
+              "WALLET_NEXPAY_CORPORATE_WITHDRAWAL_FEES",
+              "INACTIVITY_FEE",
+              "INDIVIDUAL_USER",
+              "WALLET_LIGHTNING_LTD_WITHDRAWALS_FEES",
+              "ENGINE_AIRDROP_RESERVED",
+              "BITSTAMP_USER_DEBIT",
+              "BITSTAMP_USER_CREDIT",
+              "FOMA_RESERVED",
+              "FOMA_CONTRACT",
+              "FOMA_FEES"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Translated description"
+          }
+        },
+        "description": "Source account type",
+        "example": {
+          "enumName": "USER",
+          "description": "USER"
+        }
+      },
+      "TranslatedEnumCurrency": {
+        "type": "object",
+        "properties": {
+          "enumName": {
+            "type": "string",
+            "description": "Name",
+            "enum": [
+              "BTC",
+              "EUR",
+              "ETH",
+              "XRP",
+              "BCH",
+              "LTC",
+              "ZEC",
+              "DASH",
+              "XLM",
+              "EOS",
+              "SOL",
+              "BSV",
+              "LINK",
+              "BAT",
+              "PAX",
+              "ZRX",
+              "HOT",
+              "OMG",
+              "REP",
+              "NEXO",
+              "BTG",
+              "EURKM",
+              "ENJ",
+              "MATIC",
+              "ELF",
+              "SNT",
+              "BNT",
+              "KNC",
+              "MTL",
+              "POLY",
+              "POWR",
+              "GTO",
+              "LOOM",
+              "CVC",
+              "AST",
+              "PPT",
+              "LRC",
+              "KEY",
+              "STORJ",
+              "STORM",
+              "TNT",
+              "DATA",
+              "AOA",
+              "RDN",
+              "USDC",
+              "FET",
+              "ANT",
+              "AERGO",
+              "LBA",
+              "XMR",
+              "MITH",
+              "BAND",
+              "SXP",
+              "EURS",
+              "WBTC",
+              "RVN",
+              "UNI",
+              "AAVE",
+              "FTM",
+              "YFI",
+              "DOGE",
+              "ONEINCH",
+              "SUSHI",
+              "OCEAN",
+              "MKR",
+              "CRV",
+              "CHZ",
+              "GRT",
+              "GNO",
+              "HBAR",
+              "ADA",
+              "ALGO",
+              "XTZ",
+              "SAND",
+              "SHIB",
+              "STX",
+              "GALA",
+              "USDT",
+              "DOT",
+              "ETC",
+              "TRX",
+              "KSM",
+              "KAS",
+              "USD",
+              "TBTC",
+              "TEUR",
+              "TETH",
+              "TXRP",
+              "TBCH",
+              "TLTC",
+              "TZEC",
+              "TDASH",
+              "TXLM",
+              "TEOS",
+              "TERC",
+              "TBSV",
+              "TBTG",
+              "TEURKM",
+              "TXMR",
+              "TRVN",
+              "TDOGE",
+              "THBAR",
+              "TADA",
+              "TALGO",
+              "TXTZ",
+              "TSTX",
+              "TTTT",
+              "TSOL",
+              "TDOT",
+              "TETC",
+              "TTRX",
+              "TMARC",
+              "TKAS",
+              "TUSD"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "Translated description"
+          }
+        },
+        "description": "Currency of the transations",
+        "example": {
+          "enumName": "BTC",
+          "description": "BTC"
+        }
+      },
+      "MinerEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "eventTime": {
+            "type": "integer",
+            "description": "Event time",
+            "format": "int64"
+          },
+          "rigId": {
+            "type": "string",
+            "description": "Rig id"
+          },
+          "deviceId": {
+            "type": "string",
+            "description": "Device id"
+          },
+          "eventId": {
+            "type": "integer",
+            "description": "Event id",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "Message"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "visible": {
+            "type": "boolean"
+          }
+        },
+        "description": "List of miner events"
+      },
+      "MinerEventList": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "Miner address"
+          },
+          "events": {
+            "type": "array",
+            "description": "List of miner events",
+            "items": {
+              "$ref": "#/components/schemas/MinerEvent"
+            }
+          }
+        }
+      },
+      "ActiveWorker": {
+        "type": "object",
+        "properties": {
+          "statsTime": {
+            "type": "integer",
+            "description": "Last information fetch timestamp in milliseconds since 1.1.1970",
+            "format": "int64",
+            "example": 1602513790000
+          },
+          "market": {
+            "type": "string",
+            "description": "Market where the rig is mining",
+            "example": "USA",
+            "enum": [
+              "EU",
+              "USA",
+              "EU_N",
+              "USA_E",
+              "SA",
+              "ASIA"
+            ]
+          },
+          "algorithm": {
+            "$ref": "#/components/schemas/TranslatedEnumMiningAlgorithm"
+          },
+          "unpaidAmount": {
+            "type": "number",
+            "description": "Unpaid amount",
+            "example": 0
+          },
+          "difficulty": {
+            "type": "number",
+            "description": "Current rig difficulty",
+            "format": "double",
+            "example": 2.0
+          },
+          "proxyId": {
+            "type": "integer",
+            "description": "Id of proxy where rig is connected",
+            "format": "int32",
+            "example": 1
+          },
+          "timeConnected": {
+            "type": "integer",
+            "description": "Connection timestamp in milliseconds since 1.1.1970",
+            "format": "int64",
+            "example": 1602490066497
+          },
+          "xnsub": {
+            "type": "boolean",
+            "description": "Rig uses xn subscription",
+            "example": true
+          },
+          "speedAccepted": {
+            "type": "number",
+            "description": "Accepted speed",
+            "format": "double",
+            "example": 0.6012862464000001
+          },
+          "speedRejectedR1Target": {
+            "type": "number",
+            "description": "Rejected speed - share above target",
+            "format": "double",
+            "example": 0.0
+          },
+          "speedRejectedR2Stale": {
+            "type": "number",
+            "description": "Rejected speed - stale shares",
+            "format": "double",
+            "example": 0.0
+          },
+          "speedRejectedR3Duplicate": {
+            "type": "number",
+            "description": "Rejected speed - duplicate jobs",
+            "format": "double",
+            "example": 0.0
+          },
+          "speedRejectedR4NTime": {
+            "type": "number",
+            "description": "Rejected speed - incorrect ntime",
+            "format": "double",
+            "example": 0.0
+          },
+          "speedRejectedR5Other": {
+            "type": "number",
+            "description": "Rejected speed - other reasons",
+            "format": "double",
+            "example": 0.0
+          },
+          "speedRejectedTotal": {
+            "type": "number",
+            "description": "Rejected speed - total",
+            "format": "double",
+            "example": 0.0
+          },
+          "profitability": {
+            "type": "number",
+            "description": "Rig profitability",
+            "format": "double",
+            "example": 4.0110877778803107e-10
+          },
+          "rigName": {
+            "type": "string",
+            "description": "Rig name",
+            "example": "worker1"
+          }
+        },
+        "description": "List of active workers"
+      },
+      "ActiveWorkers": {
+        "type": "object",
+        "properties": {
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationInfo"
+          },
+          "workers": {
+            "type": "array",
+            "description": "List of active workers",
+            "items": {
+              "$ref": "#/components/schemas/ActiveWorker"
+            }
+          }
+        },
+        "example": {
+          "pagination": {
+            "page": 0,
+            "totalPageCount": 1,
+            "size": 100
+          },
+          "workers": [
+            {
+              "timeConnected": 1602490067826,
+              "speedRejectedR4NTime": 0.0,
+              "rigName": "Rig1",
+              "xnsub": true,
+              "algorithm": {
+                "enumName": "CUCKOOCYCLE",
+                "description": "CuckooCycle"
+              },
+              "proxyId": 0,
+              "speedRejectedTotal": 0.0,
+              "speedRejectedR2Stale": 0.0,
+              "speedAccepted": 3.22,
+              "profitability": 4.0110877778803107e-10,
+              "speedRejectedR1Target": 0.0,
+              "unpaidAmount": "0.00000017",
+              "difficulty": 1.0,
+              "speedRejectedR5Other": 0.0,
+              "statsTime": 1602513790000,
+              "speedRejectedR3Duplicate": 0.0,
+              "market": "USA"
+            }
+          ]
+        }
+      },
+      "BasicGroupInfo": {
+        "type": "object",
+        "properties": {
+          "rigs": {
+            "type": "array",
+            "description": "Basic rigs information",
+            "items": {
+              "$ref": "#/components/schemas/BasicRigInfo"
+            }
+          },
+          "totalRigs": {
+            "type": "integer",
+            "description": "Number of total devices in group",
+            "format": "int32"
+          },
+          "miningRigs": {
+            "type": "integer",
+            "description": "Number of active devices",
+            "format": "int32"
+          },
+          "groupPowerMode": {
+            "type": "string",
+            "description": "Group power mode combined from all devices in group or group's subgroup",
+            "enum": [
+              "UNKNOWN",
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "MIXED"
+            ]
+          },
+          "notifications": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "description": "Rig Notifications of rigs in group with",
+              "enum": [
+                "ALL",
+                "PARTIAL"
+              ]
+            },
+            "description": "Rig Notifications of rigs in group with"
+          }
+        },
+        "description": "Map of all groups with list of rigIds"
+      },
+      "BasicRigInfo": {
+        "type": "object",
+        "properties": {
+          "rigId": {
+            "type": "string",
+            "description": "Rig id"
+          },
+          "name": {
+            "type": "string",
+            "description": "Rig name (if rig is unamanaged, then name is worker id)"
+          },
+          "status": {
+            "type": "string",
+            "description": "Rig status",
+            "enum": [
+              "\"BENCHMARKING\"",
+              "\"MINING\"",
+              "\"STOPPED\"",
+              "\"OFFLINE\"",
+              "\"ERROR\"",
+              "\"PENDING\"",
+              "\"DISABLED\"",
+              "\"TRANSFERRED\"",
+              "\"TESTING\"",
+              "\"UNKNOWN\""
+            ]
+          },
+          "powerMode": {
+            "type": "string",
+            "description": "Rig's devices power mode",
+            "enum": [
+              "UNKNOWN",
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "MIXED"
+            ]
+          },
+          "bundleName": {
+            "type": "string",
+            "description": "Rig's bundle name"
+          },
+          "notifications": {
+            "type": "array",
+            "description": "Rig Notifications",
+            "items": {
+              "type": "string",
+              "description": "Rig Notifications",
+              "enum": [
+                "UNKNOWN",
+                "RIG_OFFLINE",
+                "RIG_ERROR",
+                "UNRECOGNIZED"
+              ]
+            }
+          },
+          "totalDevices": {
+            "type": "integer",
+            "description": "Total devices on rig",
+            "format": "int32"
+          },
+          "activeDevices": {
+            "type": "integer",
+            "description": "Active devices on rig",
+            "format": "int32"
+          }
+        },
+        "description": "Basic rigs information"
+      },
+      "GroupList": {
+        "type": "object",
+        "properties": {
+          "groups": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/BasicGroupInfo"
+            },
+            "description": "Map of all groups with list of rigIds"
+          }
+        },
+        "example": {
+          "groups": {
+            "": {
+              "rigs": [
+                {
+                  "status": "OFFLINE",
+                  "notifications": [
+                    "RIG_OFFLINE"
+                  ],
+                  "rigId": "0-g9Gg9aER+lSaunBLyaZYTA",
+                  "name": "Rig1"
+                }
+              ]
+            },
+            "GroupA": {
+              "rigs": [
+                {
+                  "status": "MINING",
+                  "notifications": [
+                    "RIG_OFFLINE"
+                  ],
+                  "rigId": "0-zrp8aBftZl24BKOWqrW22g",
+                  "name": "Rig2"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "AlgorithmBasicStats": {
+        "type": "object",
+        "properties": {
+          "unpaid": {
+            "type": "number",
+            "description": "Algorithm unpaid amount"
+          },
+          "profitability": {
+            "type": "number",
+            "description": "Algorithm profitability if active",
+            "format": "double"
+          },
+          "speedAccepted": {
+            "type": "number",
+            "description": "Algorithm speed accepted if active",
+            "format": "double"
+          },
+          "speedRejected": {
+            "type": "number",
+            "description": "Algorithm speed rejected if active",
+            "format": "double"
+          },
+          "displaySuffix": {
+            "type": "string",
+            "description": "Display suffix"
+          },
+          "isActive": {
+            "type": "boolean",
+            "description": "Is mining on algorithm active"
+          }
+        },
+        "description": "Map of all algorithms with algorithm basic statistics"
+      },
+      "AlgorithmsBasicStats": {
+        "type": "object",
+        "properties": {
+          "algorithms": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/AlgorithmBasicStats"
+            },
+            "description": "Map of all algorithms with algorithm basic statistics"
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "VBTD": {
+        "type": "apiKey",
+        "description": "Wallet / View balances transactions and deposit addresses (VBTD)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "WIFU": {
+        "type": "apiKey",
+        "description": "Withdraw funds (WIFU)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "EXOR": {
+        "type": "apiKey",
+        "description": "Exchange / View exchange orders (EXOR)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "VHOR": {
+        "type": "apiKey",
+        "description": "Hashpower orders / View hashpower orders (VHOR)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "WNWA": {
+        "type": "apiKey",
+        "description": "Wallet / Whitelist new withdrawal address (WNWA)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "PRCO": {
+        "type": "apiKey",
+        "description": "Marketplace / Place, refill and cancel hashpower orders (PRCO)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "ELCO": {
+        "type": "apiKey",
+        "description": "Marketplace / Edit price limit and cancel hashpower orders (ELCO)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "VMDS": {
+        "type": "apiKey",
+        "description": "Mining / View mining data and statistics (VMDS)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "MARI": {
+        "type": "apiKey",
+        "description": "Mining / Manage rigs (MARI)",
+        "name": "X-API-Key",
+        "in": "header"
+      },
+      "MAPO": {
+        "type": "apiKey",
+        "description": "Marketplace / Manage pools (MAPO)",
+        "name": "X-API-Key",
+        "in": "header"
+      }
+    }
+  }
+}
