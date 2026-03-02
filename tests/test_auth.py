@@ -1,5 +1,5 @@
 # tests/test_auth.py
-import pytest
+import httpx
 from nicehash_mcp.auth import NiceHashAuth
 
 
@@ -65,3 +65,16 @@ def test_sign_deterministic():
     h1 = auth.sign("GET", "/path", "", "", 1000, "nonce")
     h2 = auth.sign("GET", "/path", "", "", 1000, "nonce")
     assert h1["X-Auth"] == h2["X-Auth"]
+
+
+def test_auth_flow_sets_headers():
+    """auth_flow should set all required headers on the request."""
+    auth = NiceHashAuth(api_key="key", api_secret="secret", org_id="org")
+    request = httpx.Request("GET", "https://api2.nicehash.com/main/api/v2/time")
+    flow = auth.auth_flow(request)
+    signed_request = next(flow)
+    assert "X-Auth" in signed_request.headers
+    assert "X-Time" in signed_request.headers
+    assert "X-Nonce" in signed_request.headers
+    assert "X-Organization-Id" in signed_request.headers
+    assert "X-Request-Id" in signed_request.headers

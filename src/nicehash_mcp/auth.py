@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import time
 import uuid
+from typing import Generator
 from urllib.parse import urlparse
 
 import httpx
@@ -61,7 +62,7 @@ class NiceHashAuth(httpx.Auth):
             "X-Request-Id": str(uuid.uuid4()),
         }
 
-    def auth_flow(self, request: httpx.Request):
+    def auth_flow(self, request: httpx.Request) -> Generator[httpx.Request, httpx.Response, None]:
         """httpx Auth hook - signs outgoing requests."""
         parsed = urlparse(str(request.url))
         body = request.content.decode("utf-8") if request.content else ""
