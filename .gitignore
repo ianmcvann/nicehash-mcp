@@ -1,6 +1,9 @@
 # Environment
 .env
 
+# HAR files (contain session data)
+*.har
+
 # Python
 __pycache__/
 *.py[cod]
